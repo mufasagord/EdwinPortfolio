@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edwin Venancio | Senior Customer Service Professional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d97706;
+            --accent-light: #f59e0b;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --card-shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 50%;
+        }
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span { color: var(--accent-light); }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(217,119,6,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+        section { padding: 5rem 2rem; }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        .about { background: var(--white); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image { position: relative; }
+        .about-image-inner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image-inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        .about-image-inner i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        .about-image-inner h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .about-image-inner p { opacity: 0.85; font-size: 0.95rem; }
+        .about-content h3 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .highlight-item i {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        .highlight-item span {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .experience { background: var(--bg); }
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            top: 0;
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 2rem;
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 2rem;
+            padding-right: 0;
+            margin-left: 50%;
+        }
+        .timeline-dot {
+            position: absolute;
+            right: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -8px;
+        }
+        .timeline-card {
+            background: var(--white);
+            padding: 1.75rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+        .timeline-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-4px);
+        }
+        .timeline-card .company {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+        .timeline-card .role {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .timeline-card .account {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-card .date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .timeline-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-card ul li {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+            line-height: 1.5;
+        }
+        .timeline-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .skills { background: var(--white); }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .skill-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--accent);
+        }
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        .skill-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .skill-tag {
+            background: var(--white);
+            color: var(--text);
+            padding: 0.4rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .contact {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        .contact .section-header h2 { color: var(--white); }
+        .contact .section-header p { color: rgba(255,255,255,0.8); }
+        .contact .section-line { background: var(--accent-light); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--white);
+        }
+        .contact-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+        }
+        .contact-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-light);
+        }
+        .contact-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .contact-card p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+        footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-stats { gap: 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                width: 100%;
+                padding-left: 3rem;
+                padding-right: 0;
+                margin-left: 0;
+                justify-content: flex-start;
+            }
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+            .skills-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">EV.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">Available for Opportunities</div>
+            <h1>Edwin <span>Venancio</span></h1>
+            <p class="hero-subtitle">Senior Customer Service Professional | Team Leader | Financial & Telecom Operations</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Major Accounts</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Leadership Roles</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Get In Touch
+                </a>
+                <a href="#experience" class="btn btn-outline">
+                    <i class="fas fa-briefcase"></i> View Experience
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About Me</h2>
+                <p>A results-driven professional with a passion for delivering exceptional customer experiences and leading high-performing teams.</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid fade-in">
+                <div class="about-image">
+                    <div class="about-image-inner">
+                        <i class="fas fa-headset"></i>
+                        <h3>Customer First</h3>
+                        <p>15+ years of excellence in BPO operations, financial services, and telecommunications.</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h3>Driving Excellence in Customer Operations</h3>
+                    <p>Results-driven customer service professional with <strong>15+ years of experience</strong> in BPO operations, specializing in financial services, telecommunications, and customer retention. Proven track record of progressing from frontline agent to <strong>Team Leader and Officer-in-Charge</strong> roles.</p>
+                    <p>Expertise in account servicing, dispute resolution, sales optimization, and CRM platforms including Salesforce, AZURE, and TELEGENCE. Adept at coaching teams, reducing churn, and delivering exceptional customer experiences in fast-paced, metric-driven environments.</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Team Leadership & Coaching</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Retention Strategy</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Dispute & Fraud Resolution</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sales & Upselling</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Technical Troubleshooting</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>CRM & Data Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Professional Experience</h2>
+                <p>A journey of growth from frontline agent to team leadership across top BPO companies and major global accounts.</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="company">CapitalOne Philippines</div>
+                        <div class="role">Sr. Operation Representative</div>
+                        <div class="account">Financial Account Servicing (Credit Cards)</div>
+                        <div class="date"><i class="far fa-calendar"></i> April 2025 – Present</div>
+                        <ul>
+                            <li>Resolve complex billing inquiries and process payments with accuracy and compliance</li>
+                            <li>Investigate and file dispute and fraud cases per regulatory policies</li>
+                            <li>Execute card replacement requests and manage escalations efficiently</li>
+                            <li>Drive retention through proactive education on promotions and rewards</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="company">iQor Philippines</div>
+                        <div class="role">Retention Customer Service | Senior Agent</div>
+                        <div class="account">Bell Canada / Virgin Plus Mobile</div>
+                        <div class="date"><i class="far fa-calendar"></i> May 2024 – April 2025</div>
+                        <ul>
+                            <li>Retained at-risk customers through consultative problem-solving</li>
+                            <li>Strengthened loyalty by aligning solutions with customer needs</li>
+                            <li>Consistently met or exceeded retention targets and CSAT metrics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="company">Sutherland Global Solutions</div>
+                        <div class="role">Customer Service Representative</div>
+                        <div class="account">T-Mobile Mobility & Tech Support</div>
+                        <div class="date"><i class="far fa-calendar"></i> August 2023 – May 2024</div>
+                        <ul>
+                            <li>Managed inbound calls for billing, plan optimization, and upselling</li>
+                            <li>Completed advanced technical support and network troubleshooting</li>
+                            <li>Filed complaints, created tickets, and resolved coverage issues</li>
+                            <li>Maintained high courtesy and professionalism scores</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="company">VXI Philippines</div>
+                        <div class="role">Team Leader</div>
+                        <div class="account">AT&T Mobility Sales & Service</div>
+                        <div class="date"><i class="far fa-calendar"></i> October 2020 – June 2023</div>
+                        <ul>
+                            <li>Led and coached a team of CSRs in telecom sales and service</li>
+                            <li>Drove cross-selling, upgrades, and plan right-fitting</li>
+                            <li>Oversaw billing, troubleshooting, and sales pitching</li>
+                            <li>Monitored metrics and implemented coaching plans to improve KPIs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="company">Sykes Philippines</div>
+                        <div class="role">OIC Team Leader</div>
+                        <div class="account">Ally Auto Loan Bank</div>
+                        <div class="date"><i class="far fa-calendar"></i> April 2017 – August 2020</div>
+                        <ul>
+                            <li>Supervised operations as Officer-in-Charge, ensuring SLAs were met</li>
+                            <li>Provided auto loan servicing: status updates, payments, adjustments</li>
+                            <li>Managed car title tracking and delivery for satisfied loans</li>
+                            <li>Assisted with vehicle registration requirements and documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Technical Skills & Expertise</h2>
+                <p>A comprehensive toolkit built across financial, telecom, and customer service operations.</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid fade-in">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>CRM & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Salesforce</span>
+                        <span class="skill-tag">AZURE</span>
+                        <span class="skill-tag">TELEGENCE</span>
+                        <span class="skill-tag">C360</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Productivity & Data</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Microsoft Office 365</span>
+                        <span class="skill-tag">Data Analysis</span>
+                        <span class="skill-tag">Reporting</span>
+                        <span class="skill-tag">Email Formats</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Core Competencies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Team Leadership</span>
+                        <span class="skill-tag">Coaching</span>
+                        <span class="skill-tag">Retention Strategy</span>
+                        <span class="skill-tag">Dispute Resolution</span>
+                        <span class="skill-tag">Sales & Upselling</span>
+                        <span class="skill-tag">Technical Troubleshooting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" style="background: var(--bg);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Education & Interests</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid fade-in" style="grid-template-columns: 1fr 1fr;">
+                <div class="skill-card" style="text-align: left; padding: 2.5rem;">
+                    <div class="skill-icon" style="margin: 0 0 1.25rem 0;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 style="text-align: left; margin-bottom: 0.5rem;">Western Mindanao State University</h3>
+                    <p style="color: var(--text-light); font-size: 1rem;">Bachelor of Science in Community Development</p>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;"><i class="far fa-calendar" style="margin-right: 0.4rem;"></i>2006 – 2010</p>
+                </div>
+                <div class="skill-card" style="text-align: left; padding: 2.5rem;">
+                    <div class="skill-icon" style="margin: 0 0 1.25rem 0;">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 style="text-align: left; margin-bottom: 0.5rem;">Personal Interests</h3>
+                    <div class="skill-tags" style="justify-content: flex-start;">
+                        <span class="skill-tag"><i class="fas fa-utensils" style="margin-right: 0.3rem;"></i>Cooking</span>
+                        <span class="skill-tag"><i class="fas fa-music" style="margin-right: 0.3rem;"></i>Dancing</span>
+                        <span class="skill-tag"><i class="fas fa-gamepad" style="margin-right: 0.3rem;"></i>Gaming</span>
+                        <span class="skill-tag"><i class="fas fa-microphone" style="margin-right: 0.3rem;"></i>Karaoke</span>
+                        <span class="skill-tag"><i class="fas fa-motorcycle" style="margin-right: 0.3rem;"></i>Motorcycle Riding</span>
+                        <span class="skill-tag"><i class="fas fa-hiking" style="margin-right: 0.3rem;"></i>Outdoor Travel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Let's Connect</h2>
+                <p>Ready to bring 15+ years of customer service excellence to your team. Reach out and let's discuss how I can contribute.</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid fade-in">
+                <a href="mailto:edwin.venancio0517@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>edwin.venancio0517@gmail.com</p>
+                </a>
+                <a href="tel:+639926144077" class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Phone</h4>
+                    <p>+63 992 614 4077</p>
+                </a>
+                <a href="https://bit.ly/3p6BfI1" target="_blank" class="contact-card">
+                    <i class="fab fa-linkedin"></i>
+                    <h4>LinkedIn</h4>
+                    <p>Connect Professionally</p>
+                </a>
+            </div>
+            <div style="margin-top: 3rem;">
+                <p style="opacity: 0.7; font-size: 0.9rem;">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>
+                    Blk 11 Lot 40 Malakas St., Pagsibol 4B Phase II, Brgy. Sabang, Naic, Cavite 4110
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Edwin Venancio. All rights reserved. | Built with passion for excellence.</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'white';
+            navLinks.style.padding = '1rem 2rem';
+            navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+        }
+    </script>
+
+</body>
+</html>
